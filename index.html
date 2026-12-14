@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070c22">
+<meta name="description" content="大三欢送会 · 邀请函 | 广安职业技术学院电子与信息工程学院">
+<title>大三欢送会 · 邀请函</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='18' width='52' height='34' rx='7' fill='%2312275e' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M6 22 L32 42 L58 22' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ccircle cx='32' cy='41' r='7.5' fill='%23b03a2e' stroke='%23f5d67b' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --gold:#d4af37; --gold-l:#f5d67b; --gold-d:#a87e1f; --gold-dim:#c9a84c;
+  --ink:#f4ecd8; --ink-2:#e6dcc2; --ink-3:#c9b98a;
+  --bg:#050a20;
+  --font-title:"STKaiti","KaiTi","楷体","Kaiti SC","DFKai-SB",serif;
+  --font-body:"PingFang SC","Microsoft YaHei","微软雅黑","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body);
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(212,175,55,.35); color:#fff}
+/* 背景极光 */
+body::before{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(55% 45% at 18% 8%, rgba(70,96,210,.30), transparent 70%),
+    radial-gradient(45% 40% at 85% 78%, rgba(212,175,55,.12), transparent 70%),
+    radial-gradient(40% 35% at 75% 10%, rgba(120,80,200,.14), transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(4%,3%,0)}}
+
+/* ============ 画布 ============ */
+#starfield{position:fixed;inset:0;z-index:0;display:block}
+#fx{position:fixed;inset:0;z-index:55;pointer-events:none;display:block}
+
+/* ============ 信封开场（SVG） ============ */
+.intro{
+  position:fixed; inset:0; z-index:40;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:18px; padding:24px 16px; overflow-y:auto; text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%, rgba(16,26,66,.9), rgba(5,9,28,.96));
+  transition:opacity .9s ease, visibility .9s;
+}
+.intro.fade-out{opacity:0; visibility:hidden; pointer-events:none}
+.intro-school{color:#c9a84c; font-size:13px; letter-spacing:.3em; margin:0}
+.intro-hint{color:#e8cf8e; font-size:14px; letter-spacing:.22em; margin:0; animation:hintBounce 2.2s ease-in-out infinite}
+@keyframes hintBounce{0%,100%{transform:translateY(0);opacity:.85}50%{transform:translateY(8px);opacity:1}}
+
+.env-scene{
+  position:relative; width:min(440px,92vw); flex:0 0 auto;
+  cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; text-align:center;
+}
+.env-svg-wrap{animation:envFloat 5s ease-in-out infinite}
+.env-svg{
+  display:block; width:100%; height:auto;
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.55));
+  transition:transform .4s ease;
+}
+.env-scene:hover .env-svg, .env-scene:focus-visible .env-svg{transform:scale(1.02)}
+@keyframes envFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pedestal{animation:pedPulse 2.8s ease-in-out infinite}
+@keyframes pedPulse{0%,100%{opacity:.1}50%{opacity:.24}}
+.svg-flap{
+  transform-box:view-box; transform-origin:260px 64px;
+  transition:transform .6s cubic-bezier(.3,.7,.3,1);
+}
+.env-scene.opened .svg-flap{transform:rotate(180deg)}
+.svg-letter{transition:transform .9s cubic-bezier(.22,1.25,.36,1)}
+.env-scene.opened .svg-letter{transform:translateY(-118px); transition-delay:.6s}
+.svg-seal{
+  transition:opacity .5s ease, transform .5s ease;
+  transform-box:view-box; transform-origin:260px 230px;
+}
+.env-scene.opened .svg-seal{opacity:0; transform:scale(.35)}
+.env-seal-glow{animation:sealGlow 2.8s ease-in-out infinite}
+@keyframes sealGlow{0%,100%{opacity:.28}50%{opacity:.6}}
+.env-spark{
+  position:absolute; font-size:16px; color:#f5d67b; pointer-events:none;
+  animation:sparkTw 2.4s ease-in-out infinite;
+}
+@keyframes sparkTw{
+  0%,100%{opacity:.15; transform:scale(.7) rotate(0deg)}
+  50%{opacity:.9; transform:scale(1.15) rotate(20deg)}
+}
+
+/* ============ 音乐开关 ============ */
+.music-btn{
+  position:fixed; top:18px; right:18px; z-index:70;
+  width:52px; height:52px; border-radius:50%; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  border:1.5px solid rgba(212,175,55,.6);
+  background:rgba(8,12,36,.7); backdrop-filter:blur(4px);
+  box-shadow:0 4px 18px rgba(0,0,0,.4);
+  transition:transform .25s, box-shadow .25s;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.music-btn:hover{transform:scale(1.08); box-shadow:0 0 22px rgba(212,175,55,.4)}
+.music-btn .mn{font-size:13px; line-height:1; color:#8a7438; transition:color .2s}
+.music-btn.playing .mn{color:#f0cf77}
+.music-btn .eq{display:flex; align-items:flex-end; gap:3px; height:20px}
+.music-btn i{width:3px; height:6px; background:#6b5a30; border-radius:2px; transition:background .2s, height .2s}
+.music-btn.playing i{background:#f0cf77; animation:eq 1.1s ease-in-out infinite}
+.music-btn.playing i:nth-child(1){animation-delay:0s}
+.music-btn.playing i:nth-child(2){animation-delay:.18s}
+.music-btn.playing i:nth-child(3){animation-delay:.36s}
+.music-btn.playing i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:6px}50%{height:20px}}
+
+/* ============ 主内容 ============ */
+.hidden{display:none !important}
+.main{min-height:100vh; position:relative; z-index:10; display:flex; align-items:flex-start; justify-content:center; padding:84px 14px 90px}
+.card{
+  position:relative; width:min(680px,100%); margin:0 auto;
+  background:linear-gradient(172deg, rgba(15,24,66,.92), rgba(8,12,36,.94));
+  border:1px solid rgba(212,175,55,.42); border-radius:20px;
+  padding:44px 42px 40px; overflow:hidden;
+  box-shadow:0 24px 90px rgba(0,0,0,.6), 0 0 70px rgba(212,175,55,.1), inset 0 0 60px rgba(10,18,52,.6);
+  backdrop-filter:blur(6px);
+  opacity:0; transform:translateY(34px) scale(.97);
+  transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.3,1);
+}
+.main.show .card{opacity:1; transform:none}
+.card::before{content:''; position:absolute; inset:11px; border:1px solid rgba(212,175,55,.24); border-radius:13px; pointer-events:none}
+.card::after{
+  content:''; position:absolute; top:0; bottom:0; left:-70%; width:45%; pointer-events:none;
+  background:linear-gradient(100deg, transparent, rgba(255,235,170,.07), transparent);
+  animation:cardShine 7s ease-in-out infinite;
+}
+@keyframes cardShine{0%,55%{left:-70%}100%{left:135%}}
+
+.emblem{
+  position:relative; width:56px; height:56px; margin:0 auto 14px; border-radius:50%;
+  border:1.5px solid var(--gold);
+  background:radial-gradient(circle at 35% 30%, rgba(245,214,123,.25), rgba(212,175,55,.06) 60%, transparent);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-title); font-size:26px; color:#f5d67b;
+  text-shadow:0 0 12px rgba(212,175,55,.6);
+}
+.emblem::after{
+  content:''; position:absolute; inset:-7px; border-radius:50%;
+  border:1px solid rgba(212,175,55,.35);
+  box-shadow:inset 0 0 18px rgba(212,175,55,.15);
+}
+
+.orn{text-align:center; color:#c9a84c; letter-spacing:.4em; font-size:14px; margin:0}
+.inv-title{
+  font-family:var(--font-title); font-size:clamp(40px,9vw,60px); letter-spacing:.35em; text-indent:.35em;
+  text-align:center; margin:16px 0 4px;
+  background:linear-gradient(180deg,#f9e7a8,#d4af37 55%,#a87e1f);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 12px rgba(212,175,55,.35));
+}
+.inv-en{
+  text-align:center; margin:0 0 20px; font-family:Georgia,'Times New Roman',serif;
+  font-size:13px; letter-spacing:.5em; text-indent:.5em; color:var(--gold-dim);
+}
+.party-title{
+  font-family:var(--font-title); font-size:clamp(34px,8vw,52px); letter-spacing:.12em;
+  text-align:center; margin:6px 0 6px;
+  background:linear-gradient(180deg,#fdf3cd,#e9c35c 60%,#c99a2e);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 18px rgba(233,195,92,.35));
+}
+.char-anim span{
+  display:inline-block; opacity:0;
+  animation:charUp .8s cubic-bezier(.2,.7,.3,1) both;
+  animation-delay:calc(.45s + var(--i)*80ms);
+}
+@keyframes charUp{from{opacity:0; transform:translateY(24px) rotate(4deg)}to{opacity:1; transform:none}}
+.party-sub{text-align:center; margin:6px 0 0; color:var(--ink-3); letter-spacing:.3em; font-size:14px}
+
+.salute{font-family:var(--font-title); font-size:20px; color:#f2dc9a; margin:26px 0 12px}
+.letter-body p{font-size:15.5px; line-height:2; color:var(--ink-2); text-indent:2em; margin:0 0 10px}
+.letter-body b{color:var(--gold-l); font-weight:600}
+
+.info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:26px 0 8px}
+.info-item{
+  border:1px solid rgba(212,175,55,.3); border-radius:14px; padding:18px 12px; text-align:center;
+  background:rgba(16,26,66,.45); transition:transform .3s, border-color .3s, box-shadow .3s;
+}
+.info-item:hover{
+  transform:translateY(-3px); border-color:rgba(212,175,55,.65);
+  box-shadow:0 8px 26px rgba(0,0,0,.35), 0 0 22px rgba(212,175,55,.18);
+}
+.info-ico{font-size:24px; margin-bottom:6px}
+.info-label{font-size:12px; letter-spacing:.4em; text-indent:.4em; color:var(--ink-3); margin-bottom:8px}
+.info-value{font-size:16px; color:var(--ink); line-height:1.55}
+.info-value.accent{font-family:var(--font-title); font-size:30px; color:var(--gold-l); text-shadow:0 0 14px rgba(212,175,55,.45); letter-spacing:.06em}
+.info-value.small{font-size:15px}
+.map-link{
+  display:inline-block; margin-top:8px; font-size:12px; color:#e8cf8e; text-decoration:none;
+  border-bottom:1px dashed rgba(212,175,55,.5); transition:color .25s;
+}
+.map-link:hover{color:#fff}
+
+.countdown{margin:28px 0 6px; text-align:center}
+.cd-title{color:var(--ink-3); font-size:14px; letter-spacing:.3em; margin-bottom:14px}
+.cd-row{display:flex; justify-content:center; align-items:center; gap:10px}
+.cd-cell{
+  position:relative; min-width:84px; padding:18px 8px 12px; border-radius:14px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(212,175,55,.16), rgba(212,175,55,.05));
+  border:1px solid rgba(212,175,55,.42);
+  box-shadow:0 6px 20px rgba(0,0,0,.35), inset 0 0 22px rgba(212,175,55,.08);
+}
+.cd-cell::before{
+  content:''; position:absolute; top:0; left:12%; right:12%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(249,231,168,.9), transparent);
+}
+.cd-cell span{
+  display:block; font-size:40px; font-weight:700; line-height:1.1;
+  font-family:Georgia,'Times New Roman',serif; font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fdf3cd,#e9c35c 60%,#c99a2e);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 12px rgba(233,195,92,.45));
+}
+.cd-cell em{
+  display:block; font-style:normal; font-size:12px; color:var(--ink-3);
+  letter-spacing:.24em; text-indent:.24em; margin-top:6px;
+}
+.cd-sep{color:rgba(212,175,55,.6); font-size:26px; font-family:Georgia,serif; padding-bottom:18px}
+
+.actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin:26px 0 8px}
+.actions-hint{text-align:center; font-size:12px; color:#8f7d4e; letter-spacing:.1em; margin:0 0 20px}
+.btn{
+  font-family:var(--font-body); font-size:16px; letter-spacing:.08em;
+  padding:14px 30px; border-radius:999px; cursor:pointer;
+  transition:transform .25s, box-shadow .25s, background .25s;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.btn-gold{
+  border:none; font-weight:700; color:#2b1f04;
+  background:linear-gradient(135deg,#f8df8e,#d4af37 55%,#c1942a);
+  box-shadow:0 8px 26px rgba(212,175,55,.4);
+}
+.btn-gold:hover{transform:translateY(-3px) scale(1.04); box-shadow:0 12px 36px rgba(212,175,55,.6)}
+.btn-gold:active{transform:translateY(0) scale(.98)}
+.btn-ghost{
+  background:rgba(212,175,55,.07); border:1.5px solid rgba(212,175,55,.65); color:#f2dc9a;
+}
+.btn-ghost:hover{transform:translateY(-3px); background:rgba(212,175,55,.14); box-shadow:0 8px 26px rgba(212,175,55,.25)}
+.btn-ghost:active{transform:translateY(0)}
+
+.tip{
+  max-width:520px; margin:16px auto 0; text-align:center;
+  font-size:13px; color:#b3a06a; letter-spacing:.05em;
+  border-top:1px dashed rgba(212,175,55,.25); padding-top:14px;
+}
+.footer{margin-top:30px; text-align:center}
+.footer p{color:var(--ink-3); font-size:14px; letter-spacing:.15em; margin:6px 0}
+.footer-orn{color:#a0873f}
+.music-credit{font-size:11px; color:#6d5f3a; letter-spacing:.06em; margin-top:14px}
+.copy-btn{
+  margin-top:14px; background:none; border:1px dashed rgba(212,175,55,.5);
+  color:#e8cf8e; padding:8px 18px; border-radius:999px;
+  font-size:13px; letter-spacing:.1em; cursor:pointer; font-family:var(--font-body);
+  transition:background .25s, border-color .25s;
+}
+.copy-btn:hover{background:rgba(212,175,55,.08); border-style:solid}
+
+/* 逐段浮现 */
+.main .reveal{
+  opacity:0; transform:translateY(26px);
+  transition:opacity .8s ease var(--d,0s), transform .8s cubic-bezier(.2,.7,.3,1) var(--d,0s);
+}
+.main.show .reveal{opacity:1; transform:none}
+
+/* 天灯 */
+.lantern{position:fixed; bottom:-130px; z-index:56; pointer-events:none; animation:ltUp var(--dur,8s) linear forwards; animation-delay:var(--delay,0s)}
+.lt-body{
+  position:relative; width:26px; height:34px; border-radius:50%/48%;
+  background:radial-gradient(circle at 50% 38%, #ffe9b0, #f0b04a 65%, #c67b1f);
+  box-shadow:0 0 26px 8px rgba(255,190,80,.55), 0 0 60px 20px rgba(255,170,60,.18);
+}
+.lt-body::before{
+  content:''; position:absolute; top:-5px; left:50%; transform:translateX(-50%);
+  width:20px; height:7px; background:#8a5a16; border-radius:3px;
+}
+.lt-body::after{
+  content:''; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%);
+  width:2px; height:10px; background:#c9a84c;
+}
+@keyframes ltUp{
+  0%{transform:translateY(0) translateX(0) scale(.7); opacity:0}
+  8%{opacity:1}
+  50%{transform:translateY(-55vh) translateX(var(--sway,30px)) scale(1)}
+  100%{transform:translateY(-118vh) translateX(calc(var(--sway,30px) * -0.4)) scale(1.08); opacity:0}
+}
+
+/* 提示气泡 */
+.toast{
+  position:fixed; left:50%; bottom:34px; z-index:90; pointer-events:none;
+  transform:translate(-50%,20px); opacity:0;
+  max-width:88vw; text-align:center;
+  background:rgba(10,16,44,.92); border:1px solid rgba(212,175,55,.55); color:#f3e3b0;
+  padding:12px 22px; border-radius:999px; font-size:14px; letter-spacing:.05em;
+  box-shadow:0 8px 30px rgba(0,0,0,.5), 0 0 24px rgba(212,175,55,.25);
+  transition:opacity .35s, transform .35s;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .card{padding:34px 20px 30px}
+  .info-grid{grid-template-columns:1fr; gap:12px}
+  .cd-cell{min-width:62px; padding:14px 4px 10px}
+  .cd-cell span{font-size:27px}
+  .cd-sep{font-size:18px; padding-bottom:14px}
+  .actions{flex-direction:column; align-items:center}
+  .btn{width:min(260px,86vw)}
+}
+@media (prefers-reduced-motion: reduce){
+  .char-anim span{animation:none; opacity:1; transform:none}
+  .main .reveal{opacity:1; transform:none; transition:none}
+  .card{opacity:1; transform:none; transition:none}
+  .intro-hint, .env-svg-wrap, .pedestal, .env-seal-glow, .env-spark, .card::after, .music-btn.playing i{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="starfield"></canvas>
+<canvas id="fx"></canvas>
+<audio id="bgm" loop preload="auto"></audio>
+
+<!-- 信封开场 -->
+<div id="intro" class="intro">
+  <p class="intro-school">✦ 广安职业技术学院 · 电子与信息工程学院 ✦</p>
+  <div id="envScene" class="env-scene" tabindex="0" role="button" aria-label="点击打开邀请函">
+    <span class="env-spark" style="top:8%;left:6%">✦</span>
+    <span class="env-spark" style="top:24%;right:4%;font-size:12px;animation-delay:.8s">✦</span>
+    <span class="env-spark" style="bottom:10%;left:3%;font-size:13px;animation-delay:1.6s">✦</span>
+    <span class="env-spark" style="bottom:4%;right:10%;font-size:11px;animation-delay:2.1s">✦</span>
+    <div class="env-svg-wrap">
+      <svg class="env-svg" viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="gBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#16306e"/><stop offset="1" stop-color="#0a1238"/>
+          </linearGradient>
+          <linearGradient id="gFlap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1e3d86"/><stop offset="1" stop-color="#0e1b4e"/>
+          </linearGradient>
+          <linearGradient id="gPocket" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a3576"/><stop offset="1" stop-color="#0c1744"/>
+          </linearGradient>
+          <linearGradient id="gLetter" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdf7e3"/><stop offset="1" stop-color="#f1e3ba"/>
+          </linearGradient>
+          <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f9e7a8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#a87e1f"/>
+          </linearGradient>
+          <radialGradient id="gSeal" cx=".35" cy=".3" r="1">
+            <stop offset="0" stop-color="#cf5540"/><stop offset=".7" stop-color="#9c3022"/><stop offset="1" stop-color="#7e2419"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="pedestal" cx="260" cy="336" rx="205" ry="24" fill="#d4af37" opacity=".14"/>
+        <rect x="26" y="64" width="468" height="264" rx="14" fill="url(#gBack)" stroke="url(#gGold)" stroke-width="2"/>
+        <rect x="38" y="76" width="444" height="240" rx="8" fill="none" stroke="#d4af37" stroke-width=".75" opacity=".35"/>
+        <g class="svg-letter">
+          <rect x="48" y="96" width="424" height="210" rx="10" fill="url(#gLetter)" stroke="#d4af37" stroke-width="1.5"/>
+          <text x="260" y="192" text-anchor="middle" font-family="KaiTi, STKaiti, 楷体, serif" font-size="54" fill="#b8860b">邀</text>
+          <text x="260" y="232" text-anchor="middle" font-size="13" letter-spacing="5" fill="#8f7626">大三欢送会 · 邀请函</text>
+          <line x1="228" y1="254" x2="292" y2="254" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <path d="M26 328 L26 190 L260 280 L494 190 L494 328 Z" fill="url(#gPocket)" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/>
+        <g class="svg-flap">
+          <path d="M26 64 L494 64 L260 232 Z" fill="url(#gFlap)" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <g class="svg-seal">
+          <circle class="env-seal-glow" cx="260" cy="230" r="52" fill="#e8a33d" opacity=".35"/>
+          <circle cx="260" cy="230" r="40" fill="url(#gSeal)" stroke="#f5d67b" stroke-width="3"/>
+          <circle cx="260" cy="230" r="32.5" fill="none" stroke="#f5d67b" stroke-width="1" opacity=".8"/>
+          <text x="260" y="243" text-anchor="middle" font-family="KaiTi, STKaiti, 楷体, serif" font-size="38" fill="#f9edd0">诚</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p class="intro-hint">✨ 点击信封，开启邀请 ✨</p>
+</div>
+
+<!-- 音乐开关 -->
+<button id="musicBtn" class="music-btn" aria-pressed="false" title="开启背景音乐" aria-label="背景音乐开关">
+  <span class="mn">♪</span><span class="eq"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<!-- 主内容 -->
+<main id="main" class="main hidden">
+  <div class="card">
+    <div class="emblem">电</div>
+    <p class="orn reveal" style="--d:0s">✦ ───── ✦ ───── ✦</p>
+    <h1 class="inv-title reveal" style="--d:.05s">邀 请 函</h1>
+    <p class="inv-en reveal" style="--d:.1s">INVITATION</p>
+    <h2 class="party-title char-anim">大三欢送会</h2>
+    <p class="party-sub reveal" style="--d:.15s">青春不散场 · 感恩一路同行</p>
+
+    <p class="salute reveal" style="--d:.2s">尊敬的老师：</p>
+    <div class="letter-body reveal" style="--d:.28s">
+      <p>见字如面。时光荏苒，又是一年离别季。大三学子即将踏上新的征程，我们怀着不舍与感恩，诚邀您出席由<b>广安职业技术学院电子与信息工程学院</b>举办的<b>「大三欢送会」</b>。</p>
+      <p>您的到来，将为这场晚会增添最温暖的光芒。期待与您共度这难忘的夜晚！</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item reveal" style="--d:.4s">
+        <div class="info-ico">🕖</div>
+        <div class="info-label">时 间</div>
+        <div class="info-value">2026年12月16日（周三）</div>
+        <div class="info-value accent">19 : 00</div>
+      </div>
+      <div class="info-item reveal" style="--d:.5s">
+        <div class="info-ico">📍</div>
+        <div class="info-label">地 点</div>
+        <div class="info-value">杏 坛</div>
+        <a class="map-link" href="https://map.baidu.com/search/广安职业技术学院%20杏坛" target="_blank" rel="noopener">查看地图 ›</a>
+      </div>
+      <div class="info-item reveal" style="--d:.6s">
+        <div class="info-ico">🏫</div>
+        <div class="info-label">承 办</div>
+        <div class="info-value small">广安职业技术学院<br>电子与信息工程学院</div>
+      </div>
+    </div>
+
+    <div class="countdown reveal" id="countdown" style="--d:.7s">
+      <div class="cd-title" id="cdTitle">距晚会开始还有</div>
+      <div class="cd-row">
+        <div class="cd-cell"><span id="cdD">--</span><em>天</em></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-cell"><span id="cdH">--</span><em>时</em></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-cell"><span id="cdM">--</span><em>分</em></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-cell"><span id="cdS">--</span><em>秒</em></div>
+      </div>
+    </div>
+
+    <div class="actions reveal" style="--d:.8s">
+      <button class="btn btn-gold" id="btnJoin">🎉 欣然赴约</button>
+      <button class="btn btn-ghost" id="btnBless">🕊️ 遥送祝福</button>
+    </div>
+    <p class="actions-hint reveal" style="--d:.88s">点击按钮有惊喜互动 ✨ 右上角可开关背景音乐</p>
+
+    <p class="tip reveal" style="--d:.95s">温馨提示：晚会将于 19:00 准时开始，敬请提前 10 分钟入场。</p>
+
+    <footer class="footer reveal" style="--d:1.05s">
+      <p>电子与信息工程学院 · 全体师生 敬邀</p>
+      <p class="footer-orn">──── ✦ 期待您的莅临 ✦ ────</p>
+      <p class="music-credit">♪ 背景音乐：Canon in D Major（卡农）· Kevin MacLeod · CC BY 3.0</p>
+      <button class="copy-btn" id="btnCopy">📋 复制晚会信息，转发给好友</button>
+    </footer>
+  </div>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function(){
+'use strict';
+/* ============ 小工具 ============ */
+var $ = function(s){ return document.querySelector(s); };
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var rand = function(a,b){ return a + Math.random()*(b-a); };
+
+/* ============ 星空背景 ============ */
+var starCv = $('#starfield'), sctx = starCv.getContext('2d');
+var W=0, H=0, DPR=1, stars=[], dust=[], shoot=[], clicks=[];
+function resizeStars(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight;
+  starCv.width = W*DPR; starCv.height = H*DPR;
+  sctx.setTransform(DPR,0,0,DPR,0,0);
+  var n = RM ? 40 : (W<640 ? 80 : 140);
+  stars = [];
+  for(var i=0;i<n;i++){
+    stars.push({x:Math.random()*W, y:Math.random()*H, r:rand(.3,1.7), ph:rand(0,6.28), sp:rand(.6,2.2), big:Math.random()<.12});
+  }
+  dust = [];
+  if(!RM){
+    var m = W<640 ? 18 : 36;
+    for(var j=0;j<m;j++){
+      dust.push({x:Math.random()*W, y:Math.random()*H, r:rand(1,2.6), ph:rand(0,6.28), sp:rand(.4,1.6), vy:rand(.12,.45), vx:rand(-.12,.12)});
+    }
+  }
+}
+function drawStars(t){
+  sctx.clearRect(0,0,W,H);
+  var i,s,a;
+  for(i=0;i<stars.length;i++){
+    s = stars[i];
+    a = .28 + .72*(0.5+0.5*Math.sin(t*s.sp+s.ph));
+    sctx.globalAlpha = a;
+    sctx.fillStyle = s.big ? '#f6e3a1' : '#dfe6ff';
+    sctx.beginPath(); sctx.arc(s.x,s.y,s.r,0,6.283); sctx.fill();
+    if(s.big){
+      sctx.globalAlpha = a*.25;
+      sctx.beginPath(); sctx.arc(s.x,s.y,s.r*3,0,6.283); sctx.fill();
+    }
+  }
+  for(i=0;i<dust.length;i++){
+    var d = dust[i];
+    d.y -= d.vy; d.x += d.vx + Math.sin(t+d.ph)*.15;
+    if(d.y < -12){ d.y = H+12; d.x = Math.random()*W; }
+    a = .25 + .5*(0.5+0.5*Math.sin(t*d.sp+d.ph));
+    sctx.globalAlpha = a;
+    sctx.fillStyle = '#f5d67b';
+    sctx.beginPath(); sctx.arc(d.x,d.y,d.r,0,6.283); sctx.fill();
+  }
+  /* 流星 */
+  if(!RM && shoot.length<2 && Math.random()<0.004){
+    shoot.push({x:rand(W*.15,W*.95), y:rand(0,H*.35), vx:rand(4,7), vy:rand(1.6,3), life:0, max:rand(50,80)});
+  }
+  for(i=shoot.length-1;i>=0;i--){
+    var m = shoot[i]; m.life++; m.x += m.vx; m.y += m.vy;
+    if(m.life > m.max){ shoot.splice(i,1); continue; }
+    var k = m.life/m.max, tail = 22;
+    var g = sctx.createLinearGradient(m.x,m.y,m.x-m.vx*tail,m.y-m.vy*tail);
+    g.addColorStop(0,'rgba(255,240,190,'+(.9*(1-k))+')');
+    g.addColorStop(1,'rgba(255,240,190,0)');
+    sctx.strokeStyle = g; sctx.lineWidth = 2;
+    sctx.beginPath(); sctx.moveTo(m.x,m.y); sctx.lineTo(m.x-m.vx*tail,m.y-m.vy*tail); sctx.stroke();
+  }
+  /* 点击星光 */
+  for(i=clicks.length-1;i>=0;i--){
+    var c = clicks[i]; c.t += 0.05;
+    if(c.t >= 1){ clicks.splice(i,1); continue; }
+    var r = 8 + c.t*46, al = 1-c.t;
+    sctx.globalAlpha = al*.8;
+    sctx.strokeStyle = '#f5d67b'; sctx.lineWidth = 1.5;
+    sctx.beginPath(); sctx.arc(c.x,c.y,r,0,6.283); sctx.stroke();
+    for(var j=0;j<6;j++){
+      var an = j*1.047 + c.t*1.2;
+      sctx.fillStyle = '#f5d67b';
+      sctx.beginPath(); sctx.arc(c.x+Math.cos(an)*r*.75, c.y+Math.sin(an)*r*.75, 1.6, 0, 6.283); sctx.fill();
+    }
+  }
+  sctx.globalAlpha = 1;
+}
+starCv.addEventListener('pointerdown', function(e){
+  if(e.target === starCv) clicks.push({x:e.clientX, y:e.clientY, t:0});
+});
+
+/* ============ 特效层（金色烟花） ============ */
+var fxCv = $('#fx'), fctx = fxCv.getContext('2d');
+var fxParts = [];
+var GOLDS = ['#f5d67b','#ffd700','#fff3c4','#ff9d00','#e8cf8e'];
+function resizeFx(){
+  fxCv.width = W*DPR; fxCv.height = H*DPR;
+  fctx.setTransform(DPR,0,0,DPR,0,0);
+}
+function burst(x,y,count,pow){
+  for(var i=0;i<count;i++){
+    var an = rand(0,6.283), sp = rand(1.2,7)*(pow||1);
+    fxParts.push({
+      x:x, y:y, vx:Math.cos(an)*sp, vy:Math.sin(an)*sp,
+      life:1, dec:rand(.008,.02), col:GOLDS[i%GOLDS.length], r:rand(1.2,3.2)
+    });
+  }
+}
+function drawFx(){
+  fctx.clearRect(0,0,W,H);
+  for(var i=fxParts.length-1;i>=0;i--){
+    var p = fxParts[i];
+    p.vx *= .985; p.vy = p.vy*.985 + .05;
+    p.x += p.vx; p.y += p.vy; p.life -= p.dec;
+    if(p.life <= 0){ fxParts.splice(i,1); continue; }
+    fctx.globalAlpha = Math.max(p.life,0);
+    fctx.fillStyle = p.col;
+    fctx.beginPath(); fctx.arc(p.x,p.y,p.r,0,6.283); fctx.fill();
+  }
+  fctx.globalAlpha = 1;
+}
+
+/* ============ 天灯 ============ */
+function spawnLanterns(n){
+  n = n || 4;
+  for(var i=0;i<n;i++){
+    var el = document.createElement('div');
+    el.className = 'lantern';
+    el.style.left = rand(6,84)+'vw';
+    el.style.setProperty('--dur', rand(6.5,9.5)+'s');
+    el.style.setProperty('--delay', (i*rand(.2,.5))+'s');
+    el.style.setProperty('--sway', rand(-46,46)+'px');
+    el.style.transform = 'scale('+rand(.7,1.15)+')';
+    el.innerHTML = '<div class="lt-body"></div>';
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 10500);
+  }
+}
+
+/* ============ 背景音乐（网络曲目 + 内置旋律兜底） ============ */
+var AC=null, master=null, noiseBuf=null, musicOn=false, userMuted=false;
+var usingSynth=false, audioFailed=false, synthTimer=null, nextLoop=0;
+var bgIdx=0, audioRetry=0;
+var BG_SOURCES=[
+  'canon.mp3',
+  'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
+  'https://aux.incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3'
+];
+var bgm = document.getElementById('bgm');
+bgm.src = BG_SOURCES[0];
+bgm.volume = 0.9;
+var BPM=108, BEAT=60/BPM, LOOP_BEATS=32;
+var NF={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
+function nf(n){
+  var m = /^([A-G])(#?)(\d)$/.exec(n);
+  var midi = 12*(+m[3]+1) + NF[m[1]] + (m[2]?1:0);
+  return 440*Math.pow(2,(midi-69)/12);
+}
+var MELODY = [
+  ['G4',1],['B4',1],['D5',1],['G5',1],
+  ['F#5',1],['D5',.5],['E5',.5],['C5',1],['B4',1],
+  ['A4',1],['C5',1],['E5',1],['A5',1],
+  ['G5',.5],['E5',.5],['F#5',1],['D5',2],
+  ['G4',1],['B4',1],['D5',1],['G5',1],
+  ['A5',1],['G5',.5],['F#5',.5],['E5',1],['D5',1],
+  ['C5',1],['E5',1],['G5',1],['B5',1],
+  ['A5',.5],['G5',.5],['F#5',1],['G5',2]
+];
+var BASS = [['G2',4],['C3',4],['D3',4],['G2',4],['G2',4],['D3',4],['C3',4],['D3',4]];
+function buildEvents(seq){
+  var t = 0, out = [];
+  for(var i=0;i<seq.length;i++){
+    out.push({n:seq[i][0], t:t, d:seq[i][1]});
+    t += seq[i][1];
+  }
+  return out;
+}
+var MEV = buildEvents(MELODY), BEV = buildEvents(BASS);
+function tone(f,t,dur,type,vol){
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t+dur+.08);
+}
+function hat(t,vol){
+  var s = AC.createBufferSource(); s.buffer = noiseBuf;
+  var f = AC.createBiquadFilter(); f.type='highpass'; f.frequency.value=6000;
+  var g = AC.createGain();
+  g.gain.setValueAtTime(vol,t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+.05);
+  s.connect(f); f.connect(g); g.connect(master);
+  s.start(t); s.stop(t+.08);
+}
+function makeNoise(){
+  var b = AC.createBuffer(1, AC.sampleRate*.12, AC.sampleRate);
+  var d = b.getChannelData(0);
+  for(var i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+  return b;
+}
+function sched(){
+  if(!AC || !musicOn) return;
+  var horizon = AC.currentTime + .18;
+  while(nextLoop < horizon){
+    for(var i=0;i<MEV.length;i++){
+      var e = MEV[i];
+      tone(nf(e.n), nextLoop+e.t*BEAT, e.d*BEAT*.9, 'triangle', .13);
+    }
+    for(var j=0;j<BEV.length;j++){
+      var b = BEV[j];
+      tone(nf(b.n), nextLoop+b.t*BEAT, b.d*BEAT*.95, 'sine', .055);
+    }
+    for(var s=0;s<64;s++) hat(nextLoop + s*BEAT/2, s%2 ? .010 : .020);
+    tone(nf('G6'), nextLoop+8*BEAT,  .7, 'sine', .045);
+    tone(nf('A6'), nextLoop+24*BEAT, .7, 'sine', .045);
+    nextLoop += LOOP_BEATS*BEAT;
+  }
+}
+var musicBtn = $('#musicBtn');
+function updMusicUI(){
+  musicBtn.classList.toggle('playing', musicOn);
+  musicBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
+  musicBtn.title = musicOn ? '关闭背景音乐' : '开启背景音乐';
+}
+function startSynth(){
+  try{
+    if(!AC){
+      AC = new (window.AudioContext||window.webkitAudioContext)();
+      master = AC.createGain(); master.gain.value = .85;
+      master.connect(AC.destination);
+      noiseBuf = makeNoise();
+    }
+    if(AC.state === 'suspended') AC.resume();
+    musicOn = true;
+    nextLoop = AC.currentTime + .12;
+    if(!synthTimer) synthTimer = setInterval(sched, 30);
+    updMusicUI();
+  }catch(err){
+    musicOn = false;
+    toast('您的浏览器暂不支持背景音乐');
+  }
+}
+function startMusic(){
+  if(audioFailed || usingSynth){ usingSynth = true; startSynth(); return; }
+  try{
+    var p = bgm.play();
+    musicOn = true;
+    updMusicUI();
+    if(p && p.catch){
+      p.catch(function(){
+        if(!musicOn) return;
+        if(audioRetry < 2){
+          audioRetry++;
+          setTimeout(function(){
+            if(!musicOn) return;
+            bgm.play().catch(function(){ usingSynth = true; startSynth(); });
+          }, 1200);
+        } else {
+          usingSynth = true; startSynth();
+        }
+      });
+    }
+  }catch(e){
+    usingSynth = true; startSynth();
+  }
+}
+function stopMusic(){
+  musicOn = false;
+  try{ bgm.pause(); }catch(e){}
+  if(synthTimer){ clearInterval(synthTimer); synthTimer = null; }
+  updMusicUI();
+}
+musicBtn.addEventListener('click', function(){
+  if(musicOn){ userMuted = true; stopMusic(); }
+  else { userMuted = false; startMusic(); }
+});
+bgm.addEventListener('error', function(){
+  if(bgIdx < BG_SOURCES.length - 1){
+    bgIdx++;
+    bgm.src = BG_SOURCES[bgIdx];
+    bgm.load();
+    if(musicOn){ bgm.play().catch(function(){}); }
+  } else {
+    audioFailed = true;
+    if(musicOn && !usingSynth){ usingSynth = true; startSynth(); }
+  }
+});
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden && AC && usingSynth && musicOn) nextLoop = AC.currentTime + .08;
+});
+
+/* ============ 信封开场 ============ */
+var intro = $('#intro'), envScene = $('#envScene'), main = $('#main');
+var opened = false;
+envScene.addEventListener('click', function(){
+  if(opened) return;
+  opened = true;
+  envScene.classList.add('opened');
+  if(!userMuted) startMusic();
+  /* 翻盖完成后把封盖移到信纸后面，让信纸升起时位于最前 */
+  setTimeout(function(){
+    var svg = document.querySelector('.env-svg');
+    var flap = document.querySelector('.svg-flap');
+    var letter = document.querySelector('.svg-letter');
+    if(svg && flap && letter) svg.insertBefore(flap, letter);
+  }, 620);
+  setTimeout(function(){
+    intro.classList.add('fade-out');
+    main.classList.remove('hidden');
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ main.classList.add('show'); });
+    });
+  }, 1250);
+});
+envScene.addEventListener('keydown', function(e){
+  if((e.key==='Enter'||e.key===' ') && !opened){ e.preventDefault(); envScene.click(); }
+});
+
+/* ============ 标题逐字动画 ============ */
+var chars = document.querySelectorAll('.char-anim');
+for(var i=0;i<chars.length;i++){
+  var el = chars[i], text = el.textContent;
+  el.textContent = '';
+  var arr = text.split('');
+  for(var j=0;j<arr.length;j++){
+    var sp = document.createElement('span');
+    sp.textContent = arr[j];
+    sp.style.setProperty('--i', j);
+    el.appendChild(sp);
+  }
+}
+
+/* ============ 倒计时（实时） ============ */
+var TARGET = new Date('2026-12-16T19:00:00+08:00').getTime();
+var cdD=$('#cdD'), cdH=$('#cdH'), cdM=$('#cdM'), cdS=$('#cdS'), cdTitle=$('#cdTitle');
+function pad(n){ return String(n).padStart(2,'0'); }
+function tick(){
+  var diff = TARGET - Date.now();
+  if(diff <= 0){
+    diff = 0;
+    cdTitle.textContent = '晚会已开始，精彩进行中 ✨';
+  }
+  var s = Math.floor(diff/1000);
+  cdD.textContent = pad(Math.floor(s/86400));
+  cdH.textContent = pad(Math.floor(s%86400/3600));
+  cdM.textContent = pad(Math.floor(s%3600/60));
+  cdS.textContent = pad(s%60);
+}
+var clockTimer = null;
+function startClock(){
+  if(clockTimer) return;
+  tick();
+  clockTimer = setInterval(tick, 1000);
+}
+startClock();
+
+/* ============ 交互按钮 ============ */
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+$('#btnJoin').addEventListener('click', function(){
+  var r = this.getBoundingClientRect();
+  burst(r.left+r.width/2, r.top+r.height/2, 60, 1.1);
+  for(var i=0;i<5;i++){
+    setTimeout(function(){
+      burst(rand(W*.2,W*.8), rand(H*.2,H*.7), 55, 1);
+    }, i*160);
+  }
+  toast('已收到您的赴约 ❤ 期待您的到来！');
+});
+$('#btnBless').addEventListener('click', function(){
+  var r = this.getBoundingClientRect();
+  burst(r.left+r.width/2, r.top+r.height/2, 26, .7);
+  spawnLanterns(4);
+  toast('祝福已放飞 ✨ 愿前程似锦，未来可期！');
+});
+function fallbackCopy(txt, done){
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); done(); }
+  catch(e){ toast('复制失败，请手动记录信息'); }
+  ta.remove();
+}
+$('#btnCopy').addEventListener('click', function(){
+  var txt = '「大三欢送会」邀请函\n时间：2026年12月16日（周三）19:00\n地点：杏坛\n承办：广安职业技术学院电子与信息工程学院\n期待您的莅临！';
+  var done = function(){ toast('晚会信息已复制 ✓ 快转发给好友吧'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+  } else {
+    fallbackCopy(txt, done);
+  }
+});
+
+/* ============ 主循环 ============ */
+window.addEventListener('resize', function(){ resizeStars(); resizeFx(); });
+resizeStars(); resizeFx();
+function loop(now){
+  drawStars(now/1000);
+  drawFx();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
