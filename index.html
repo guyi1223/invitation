@@ -145,10 +145,9 @@ body::before{
   padding:46px 42px 36px; overflow:hidden;
   box-shadow:0 30px 90px rgba(2,12,50,.5), inset 0 0 70px rgba(130,195,255,.16), 0 0 0 1px rgba(255,224,160,.1);
   backdrop-filter:blur(8px);
-  opacity:0; transform:translateY(34px) scale(.97);
-  transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.3,1);
+  animation:cardIn .9s cubic-bezier(.2,.7,.3,1) both;
 }
-.main.show .card{opacity:1; transform:none}
+@keyframes cardIn{from{opacity:0; transform:translateY(34px) scale(.97)}to{opacity:1; transform:none}}
 .card::before{
   content:''; position:absolute; inset:12px; border-radius:16px; pointer-events:none;
   border:1px solid rgba(255,228,160,.34);
@@ -198,17 +197,21 @@ body::before{
 .hero-sparks{position:absolute; inset:0; pointer-events:none; z-index:1}
 .hero-sparks span{position:absolute; font-size:12px; color:#ffe9a8; opacity:.2; animation:twk 3.2s ease-in-out infinite; text-shadow:0 0 10px rgba(255,230,160,.8)}
 @keyframes twk{0%,100%{opacity:.15; transform:scale(.8) rotate(0)}50%{opacity:.9; transform:scale(1.1) rotate(20deg)}}
+.hero-year{
+  position:absolute; inset:6px 0 0; z-index:0; pointer-events:none; user-select:none;
+  display:flex; align-items:center; justify-content:center;
+  font-family:Georgia,'Times New Roman',serif; font-weight:700; line-height:1;
+  font-size:clamp(120px,26vw,230px); letter-spacing:.06em;
+  color:rgba(255,233,168,.06);
+  -webkit-text-stroke:1.5px rgba(255,233,168,.2);
+}
 
 .hero-title{
   font-family:var(--font-title); font-size:clamp(36px,9vw,72px); line-height:1.25;
   letter-spacing:.06em; text-align:center; margin:10px 0 6px;
-  background:linear-gradient(100deg,#fff7d6 0%,#ffe48a 16%,#f3c64f 32%,#fff5cf 48%,#f3c64f 64%,#d9a22e 80%,#fff7d6 100%);
-  background-size:220% 100%;
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 3px 0 rgba(140,92,10,.35)) drop-shadow(0 8px 24px rgba(255,214,110,.5));
-  animation:titleShine 7s linear infinite;
+  color:#ffe9a8;
+  text-shadow:0 2px 0 rgba(140,92,10,.45), 0 0 26px rgba(255,214,110,.55), 0 10px 44px rgba(255,190,80,.4);
 }
-@keyframes titleShine{0%{background-position:0% 0}100%{background-position:220% 0}}
 .char-anim span{
   display:inline-block; opacity:0;
   animation:charUp .62s cubic-bezier(.2,.7,.3,1) both;
@@ -224,9 +227,8 @@ body::before{
 .invite-title{
   font-family:var(--font-title); font-size:clamp(30px,7vw,42px);
   letter-spacing:.45em; text-indent:.45em; text-align:center; margin:28px 0 6px;
-  background:linear-gradient(180deg,#fff8dd,#ffe07a 55%,#e7b53e);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 0 16px rgba(255,220,130,.4));
+  color:#ffe9a8;
+  text-shadow:0 2px 0 rgba(140,92,10,.4), 0 0 18px rgba(255,220,130,.5);
 }
 .invite-divider{display:flex; align-items:center; justify-content:center; gap:10px; color:#ffe9a8; font-size:12px; margin-bottom:6px}
 .invite-divider i{display:block; width:64px; height:1px; background:linear-gradient(90deg,transparent,#ffe9a8)}
@@ -274,9 +276,8 @@ body::before{
 .cd-cell span{
   display:block; font-size:40px; font-weight:700; line-height:1.1;
   font-family:Georgia,'Times New Roman',serif; font-variant-numeric:tabular-nums;
-  background:linear-gradient(180deg,#fffbe8,#ffe38a 60%,#eec14f);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 0 12px rgba(255,224,140,.5));
+  color:#ffe9a8;
+  text-shadow:0 2px 0 rgba(140,92,10,.35), 0 0 16px rgba(255,224,140,.55);
 }
 .cd-cell em{
   display:block; font-style:normal; font-size:12px; color:#dbe9ff;
@@ -326,10 +327,10 @@ body::before{
 
 /* 逐段浮现 */
 .main .reveal{
-  opacity:0; transform:translateY(26px);
-  transition:opacity .6s ease var(--d,0s), transform .6s cubic-bezier(.2,.7,.3,1) var(--d,0s);
+  animation:rvUp .6s cubic-bezier(.2,.7,.3,1) both;
+  animation-delay:var(--d,0s);
 }
-.main.show .reveal{opacity:1; transform:none}
+@keyframes rvUp{from{opacity:0; transform:translateY(26px)}to{opacity:1; transform:none}}
 
 /* 天灯 */
 .lantern{position:fixed; bottom:-130px; z-index:56; pointer-events:none; animation:ltUp var(--dur,8s) linear forwards; animation-delay:var(--delay,0s)}
@@ -382,10 +383,9 @@ body::before{
   .when-where .ww-line{line-height:1.9}
 }
 @media (prefers-reduced-motion: reduce){
-  .char-anim span{animation:none; opacity:1; transform:none}
-  .main .reveal{opacity:1; transform:none; transition:none}
-  .card{opacity:1; transform:none; transition:none}
-  .intro-hint, .env-svg-wrap, .pedestal, .env-seal-glow, .env-spark, .card::after, .music-btn.playing i, .waves .w1, .waves .w2, .waves .w3, .waves .w4, .waves .rb, .waves .sp, .hero-title, .hero::after, .hero-sparks span{animation:none}
+  .main .reveal{animation:none}
+  .card{animation:none}
+  .intro-hint, .env-svg-wrap, .pedestal, .env-seal-glow, .env-spark, .card::after, .music-btn.playing i, .waves .w1, .waves .w2, .waves .w3, .waves .w4, .waves .rb, .waves .sp, .hero::after, .hero-sparks span{animation:none}
 }
 </style>
 </head>
@@ -540,7 +540,7 @@ body::before{
           <circle cx="202" cy="11" r="1.4" fill="#ffe9a8"/>
         </svg>
       </div>
-      <h1 class="hero-title char-anim">芯火相传 青春远航</h1>
+      <h1 class="hero-title">芯火相传 青春远航</h1>
       <p class="hero-sub reveal" style="--d:.28s">电子与信息工程学院2027届毕业生欢送会</p>
       <div class="hero-sparks" aria-hidden="true">
         <span style="left:7%;top:46%;animation-delay:0s">✦</span>
@@ -550,6 +550,7 @@ body::before{
         <span style="left:24%;top:72%;font-size:9px;animation-delay:1s">✦</span>
         <span style="left:76%;top:16%;font-size:9px;animation-delay:1.6s">✦</span>
       </div>
+      <div class="hero-year" aria-hidden="true">2027</div>
     </header>
 
     <section class="invite">
