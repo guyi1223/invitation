@@ -201,14 +201,15 @@ body::before{
   position:absolute; inset:6px 0 0; z-index:0; pointer-events:none; user-select:none;
   display:flex; align-items:center; justify-content:center;
   font-family:Georgia,'Times New Roman',serif; font-weight:700; line-height:1;
-  font-size:clamp(120px,26vw,230px); letter-spacing:.06em;
+  font-size:clamp(90px,18vw,160px); letter-spacing:.08em;
   color:rgba(255,233,168,.06);
   -webkit-text-stroke:1.5px rgba(255,233,168,.2);
 }
 
 .hero-title{
-  font-family:var(--font-title); font-size:clamp(36px,9vw,72px); line-height:1.25;
-  letter-spacing:.06em; text-align:center; margin:10px 0 6px;
+  font-family:var(--font-title); font-size:clamp(24px,8vw,64px); line-height:1.25;
+  letter-spacing:.04em; text-align:center; margin:10px 0 6px;
+  white-space:nowrap;
   color:#ffe9a8;
   text-shadow:0 2px 0 rgba(140,92,10,.45), 0 0 26px rgba(255,214,110,.55), 0 10px 44px rgba(255,190,80,.4);
 }
@@ -912,6 +913,7 @@ envScene.addEventListener('click', function(){
   setTimeout(function(){
     intro.classList.add('fade-out');
     main.classList.remove('hidden');
+    fitTitle();
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ main.classList.add('show'); });
     });
@@ -1007,8 +1009,24 @@ $('#btnCopy').addEventListener('click', function(){
   }
 });
 
+/* ============ 标题单行自适应 ============ */
+function fitTitle(){
+  var t = document.querySelector('.hero-title');
+  if(!t) return;
+  var box = t.parentElement;
+  if(!box) return;
+  var avail = box.clientWidth;
+  if(!avail) return;
+  t.style.fontSize = '';
+  var size = parseFloat(window.getComputedStyle(t).fontSize) || 32;
+  var need = t.scrollWidth;
+  if(need > avail){
+    t.style.fontSize = Math.floor(size * avail / need * 0.97) + 'px';
+  }
+}
+
 /* ============ 主循环 ============ */
-window.addEventListener('resize', function(){ resizeStars(); resizeFx(); });
+window.addEventListener('resize', function(){ resizeStars(); resizeFx(); fitTitle(); });
 resizeStars(); resizeFx();
 function loop(now){
   drawStars(now/1000);
