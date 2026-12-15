@@ -336,8 +336,9 @@ body::before{
 .car-stage{position:relative; height:0; padding-bottom:75%; overflow:hidden}
 .car-track{position:absolute; inset:0; display:flex; transition:transform .6s cubic-bezier(.22,.7,.3,1); will-change:transform}
 .slide{position:relative; flex:0 0 100%; height:100%; margin:0; overflow:hidden}
-.slide .ph{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(22px) saturate(1.15) brightness(.72); transform:scale(1.18)}
-.slide .fg{position:relative; width:100%; height:100%; object-fit:contain; display:block}
+.slide .bg{position:absolute; inset:-24px; background:var(--bg) center/cover no-repeat; filter:blur(24px) saturate(1.15) brightness(.72); transform:scale(1.12)}
+.slide picture{position:relative; display:block; width:100%; height:100%}
+.slide .fg{width:100%; height:100%; object-fit:contain; display:block; cursor:zoom-in}
 .car-btn{
   position:absolute; top:50%; transform:translateY(-50%); z-index:5;
   width:42px; height:42px; border-radius:50%; cursor:pointer;
@@ -363,6 +364,10 @@ body::before{
   -webkit-tap-highlight-color:transparent;
 }
 .car-dots button.on{width:22px; border-radius:4px; background:#ffe9a8}
+.lightbox{position:fixed; inset:0; z-index:96; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(3,12,40,.93); backdrop-filter:blur(6px); cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw; max-height:86vh; object-fit:contain; border-radius:10px; border:1px solid rgba(255,233,168,.35); box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.lb-close{position:absolute; top:18px; right:18px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(6,28,96,.55); color:#fff; font-size:24px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center}
 
 /* 逐段浮现 */
 .main .reveal{
@@ -434,7 +439,7 @@ body::before{
 <body>
 <canvas id="starfield"></canvas>
 <canvas id="fx"></canvas>
-<audio id="bgm" loop preload="auto"></audio>
+<audio id="bgm" loop preload="metadata"></audio>
 
 <!-- 主页面彩色光浪 -->
 <div class="waves" aria-hidden="true">
@@ -612,14 +617,38 @@ body::before{
       <div class="carousel" id="carousel" tabindex="0" aria-label="青春瞬间照片轮播">
         <div class="car-stage">
           <div class="car-track" id="carTrack">
-            <figure class="slide"><img class="ph" src="photos/p1.jpg" alt="" loading="lazy"><img class="fg" src="photos/p1.jpg" alt="青春瞬间 1" loading="lazy"></figure>
-            <figure class="slide"><img class="ph" src="photos/p2.jpg" alt="" loading="lazy"><img class="fg" src="photos/p2.jpg" alt="青春瞬间 2" loading="lazy"></figure>
-            <figure class="slide"><img class="ph" src="photos/p3.jpg" alt="" loading="lazy"><img class="fg" src="photos/p3.jpg" alt="青春瞬间 3" loading="lazy"></figure>
-            <figure class="slide"><img class="ph" src="photos/p4.jpg" alt="" loading="lazy"><img class="fg" src="photos/p4.jpg" alt="青春瞬间 4" loading="lazy"></figure>
-            <figure class="slide"><img class="ph" src="photos/p5.jpg" alt="" loading="lazy"><img class="fg" src="photos/p5.jpg" alt="青春瞬间 5" loading="lazy"></figure>
-            <figure class="slide"><img class="ph" src="photos/p6.jpg" alt="" loading="lazy"><img class="fg" src="photos/p6.jpg" alt="青春瞬间 6" loading="lazy"></figure>
-            <figure class="slide"><img class="ph" src="photos/p7.jpg" alt="" loading="lazy"><img class="fg" src="photos/p7.jpg" alt="青春瞬间 7" loading="lazy"></figure>
-            <figure class="slide"><img class="ph" src="photos/p8.jpg" alt="" loading="lazy"><img class="fg" src="photos/p8.jpg" alt="青春瞬间 8" loading="lazy"></figure>
+            <figure class="slide" style="--bg:url(photos/t1.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p1.webp" type="image/webp"><img class="fg" src="photos/p1.jpg" alt="青春瞬间 1" decoding="async"></picture>
+            </figure>
+            <figure class="slide" style="--bg:url(photos/t2.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p2.webp" type="image/webp"><img class="fg" src="photos/p2.jpg" alt="青春瞬间 2" decoding="async"></picture>
+            </figure>
+            <figure class="slide" style="--bg:url(photos/t3.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p3.webp" type="image/webp"><img class="fg" src="photos/p3.jpg" alt="青春瞬间 3" decoding="async"></picture>
+            </figure>
+            <figure class="slide" style="--bg:url(photos/t4.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p4.webp" type="image/webp"><img class="fg" src="photos/p4.jpg" alt="青春瞬间 4" decoding="async"></picture>
+            </figure>
+            <figure class="slide" style="--bg:url(photos/t5.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p5.webp" type="image/webp"><img class="fg" src="photos/p5.jpg" alt="青春瞬间 5" decoding="async"></picture>
+            </figure>
+            <figure class="slide" style="--bg:url(photos/t6.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p6.webp" type="image/webp"><img class="fg" src="photos/p6.jpg" alt="青春瞬间 6" decoding="async"></picture>
+            </figure>
+            <figure class="slide" style="--bg:url(photos/t7.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p7.webp" type="image/webp"><img class="fg" src="photos/p7.jpg" alt="青春瞬间 7" decoding="async"></picture>
+            </figure>
+            <figure class="slide" style="--bg:url(photos/t8.jpg)">
+              <div class="bg"></div>
+              <picture><source srcset="photos/p8.webp" type="image/webp"><img class="fg" src="photos/p8.jpg" alt="青春瞬间 8" decoding="async"></picture>
+            </figure>
           </div>
         </div>
         <button class="car-btn prev" id="carPrev" type="button" aria-label="上一张">‹</button>
@@ -661,6 +690,11 @@ body::before{
     </footer>
   </div>
 </main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lbImg" src="" alt="">
+  <button class="lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
+</div>
 
 <div id="toast" class="toast"></div>
 
@@ -1092,13 +1126,15 @@ if(carEl){
   carEl.addEventListener('mouseleave', carStart);
   carEl.addEventListener('touchstart', carStop, {passive:true});
   carEl.addEventListener('touchend', function(){ carRestart(); }, {passive:true});
-  var carSx = 0, carSy = 0, carDown = false;
+  var carSx = 0, carSy = 0, carDown = false, carSwiped = false;
   carEl.addEventListener('pointerdown', function(e){ carSx = e.clientX; carSy = e.clientY; carDown = true; });
   carEl.addEventListener('pointerup', function(e){
     if(!carDown) return;
     carDown = false;
     var dx = e.clientX - carSx, dy = e.clientY - carSy;
     if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+      carSwiped = true;
+      setTimeout(function(){ carSwiped = false; }, 400);
       if(dx < 0) carGo(carPos + 1); else carGo(carPos - 1);
       carRestart();
     }
@@ -1108,6 +1144,30 @@ if(carEl){
     if(e.key === 'ArrowLeft'){ carGo(carPos - 1); carRestart(); }
     else if(e.key === 'ArrowRight'){ carGo(carPos + 1); carRestart(); }
   });
+  /* 点击照片放大查看 */
+  var lbEl = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbClose = document.getElementById('lbClose');
+  var lbFigs = carTrack.querySelectorAll('.fg');
+  function lbCloseFn(){
+    if(!lbEl) return;
+    lbEl.classList.remove('open');
+    lbEl.setAttribute('aria-hidden', 'true');
+    carStart();
+  }
+  for(var ci=0; ci<lbFigs.length; ci++){
+    lbFigs[ci].addEventListener('click', function(){
+      if(carSwiped || !lbEl) return;
+      lbImg.src = this.currentSrc || this.src;
+      lbImg.alt = this.alt || '';
+      lbEl.classList.add('open');
+      lbEl.setAttribute('aria-hidden', 'false');
+      carStop();
+    });
+  }
+  if(lbClose) lbClose.addEventListener('click', function(e){ e.stopPropagation(); lbCloseFn(); });
+  if(lbEl) lbEl.addEventListener('click', function(){ lbCloseFn(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lbEl && lbEl.classList.contains('open')) lbCloseFn(); });
   carRender();
   carStart();
 }
