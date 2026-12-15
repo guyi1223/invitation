@@ -160,25 +160,59 @@ body::before{
 }
 @keyframes cardShine{0%,55%{left:-70%}100%{left:135%}}
 
+.hero{position:relative; padding:2px 0 4px}
+.hero::before{
+  content:''; position:absolute; left:50%; top:56%; width:125%; height:175%;
+  transform:translate(-50%,-50%); pointer-events:none;
+  background:
+    radial-gradient(46% 42% at 50% 48%, rgba(255,238,170,.32), transparent 70%),
+    radial-gradient(34% 38% at 16% 30%, rgba(140,220,255,.2), transparent 70%),
+    radial-gradient(34% 38% at 84% 26%, rgba(255,160,210,.16), transparent 70%);
+  filter:blur(2px);
+}
+.hero::after{
+  content:''; position:absolute; left:50%; top:50%; width:135%; height:175%;
+  transform:translate(-50%,-50%); pointer-events:none; opacity:.45;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,240,190,.14) 0deg 4deg, transparent 4deg 15deg);
+  -webkit-mask:radial-gradient(ellipse at 50% 50%, #000 0%, transparent 60%);
+  mask:radial-gradient(ellipse at 50% 50%, #000 0%, transparent 60%);
+  animation:raySpin 80s linear infinite;
+}
+@keyframes raySpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero > *{position:relative; z-index:1}
+.brand{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px}
+.logo{
+  width:58px; height:58px; border-radius:50%; object-fit:cover; flex:0 0 auto;
+  border:2px solid rgba(255,233,168,.9); background:#fff;
+  box-shadow:0 0 20px rgba(255,225,150,.45), 0 4px 14px rgba(0,20,80,.4);
+}
+.brand-text{text-align:left}
 .school{
-  font-family:var(--font-title); font-size:clamp(21px,4.6vw,27px);
-  letter-spacing:.3em; text-indent:.3em; text-align:center; margin:0; color:#fff;
+  font-family:var(--font-title); font-size:clamp(19px,4.3vw,25px);
+  letter-spacing:.28em; text-indent:.28em; text-align:left; margin:0; color:#fff;
   text-shadow:0 2px 12px rgba(0,25,90,.45);
 }
-.school-en{text-align:center; font-size:10.5px; letter-spacing:.22em; text-indent:.22em; color:#bfe0ff; margin:7px 0 0; font-family:Georgia,serif}
-.orn{text-align:center; color:var(--gold-l); font-size:13px; letter-spacing:.3em; margin:16px 0 0; text-shadow:0 1px 8px rgba(0,25,90,.35)}
+.school-en{text-align:left; font-size:9.5px; letter-spacing:.14em; color:#bfe0ff; margin:5px 0 0; font-family:Georgia,serif}
+.hero-orn{display:flex; justify-content:center; margin:6px 0 0}
+.hero-orn svg{width:min(300px,72vw); height:auto; filter:drop-shadow(0 0 8px rgba(255,225,150,.45))}
+.hero-sparks{position:absolute; inset:0; pointer-events:none; z-index:1}
+.hero-sparks span{position:absolute; font-size:12px; color:#ffe9a8; opacity:.2; animation:twk 3.2s ease-in-out infinite; text-shadow:0 0 10px rgba(255,230,160,.8)}
+@keyframes twk{0%,100%{opacity:.15; transform:scale(.8) rotate(0)}50%{opacity:.9; transform:scale(1.1) rotate(20deg)}}
 
 .hero-title{
   font-family:var(--font-title); font-size:clamp(36px,9vw,72px); line-height:1.25;
-  letter-spacing:.06em; text-align:center; margin:14px 0 8px;
-  background:linear-gradient(180deg,#fff7d6 0%,#ffe48a 35%,#f3c64f 62%,#d9a22e 100%);
+  letter-spacing:.06em; text-align:center; margin:10px 0 6px;
+  background:linear-gradient(100deg,#fff7d6 0%,#ffe48a 16%,#f3c64f 32%,#fff5cf 48%,#f3c64f 64%,#d9a22e 80%,#fff7d6 100%);
+  background-size:220% 100%;
   -webkit-background-clip:text; background-clip:text; color:transparent;
   filter:drop-shadow(0 3px 0 rgba(140,92,10,.35)) drop-shadow(0 8px 24px rgba(255,214,110,.5));
+  animation:titleShine 7s linear infinite;
 }
+@keyframes titleShine{0%{background-position:0% 0}100%{background-position:220% 0}}
 .char-anim span{
   display:inline-block; opacity:0;
-  animation:charUp .8s cubic-bezier(.2,.7,.3,1) both;
-  animation-delay:calc(.45s + var(--i)*80ms);
+  animation:charUp .62s cubic-bezier(.2,.7,.3,1) both;
+  animation-delay:calc(.16s + var(--i)*55ms);
 }
 @keyframes charUp{from{opacity:0; transform:translateY(26px) rotate(4deg)}to{opacity:1; transform:none}}
 .hero-sub{
@@ -293,7 +327,7 @@ body::before{
 /* 逐段浮现 */
 .main .reveal{
   opacity:0; transform:translateY(26px);
-  transition:opacity .8s ease var(--d,0s), transform .8s cubic-bezier(.2,.7,.3,1) var(--d,0s);
+  transition:opacity .6s ease var(--d,0s), transform .6s cubic-bezier(.2,.7,.3,1) var(--d,0s);
 }
 .main.show .reveal{opacity:1; transform:none}
 
@@ -334,6 +368,12 @@ body::before{
 @media (max-width:640px){
   .card{padding:34px 20px 28px}
   .hero-title{letter-spacing:.02em}
+  .brand{flex-direction:column; gap:8px}
+  .brand-text{text-align:center}
+  .school{text-align:center}
+  .school-en{text-align:center; font-size:8.5px; letter-spacing:.08em; line-height:1.5}
+  .logo{width:50px; height:50px}
+  .hero-orn svg{width:min(260px,78vw)}
   .cd-cell{min-width:62px; padding:14px 4px 10px}
   .cd-cell span{font-size:27px}
   .cd-sep{font-size:18px; padding-bottom:14px}
@@ -345,7 +385,7 @@ body::before{
   .char-anim span{animation:none; opacity:1; transform:none}
   .main .reveal{opacity:1; transform:none; transition:none}
   .card{opacity:1; transform:none; transition:none}
-  .intro-hint, .env-svg-wrap, .pedestal, .env-seal-glow, .env-spark, .card::after, .music-btn.playing i, .waves .w1, .waves .w2, .waves .w3, .waves .w4, .waves .rb, .waves .sp{animation:none}
+  .intro-hint, .env-svg-wrap, .pedestal, .env-seal-glow, .env-spark, .card::after, .music-btn.playing i, .waves .w1, .waves .w2, .waves .w3, .waves .w4, .waves .rb, .waves .sp, .hero-title, .hero::after, .hero-sparks span{animation:none}
 }
 </style>
 </head>
@@ -470,17 +510,52 @@ body::before{
 <main id="main" class="main hidden">
   <div class="card">
     <header class="hero">
-      <p class="school reveal" style="--d:0s">广安职业技术学院</p>
-      <p class="school-en reveal" style="--d:.06s">GUANG'AN VOCATIONAL &amp; TECHNICAL COLLEGE</p>
-      <p class="orn reveal" style="--d:.12s">✦ ──── ✦ ──── ✦</p>
+      <div class="brand reveal" style="--d:0s">
+        <img class="logo" src="logo.png" alt="广安职业技术学院校徽">
+        <div class="brand-text">
+          <p class="school">广安职业技术学院</p>
+          <p class="school-en">GUANG'AN VOCATIONAL &amp; TECHNICAL COLLEGE</p>
+        </div>
+      </div>
+      <div class="hero-orn reveal" style="--d:.06s" aria-hidden="true">
+        <svg viewBox="0 0 360 34" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dgL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffe9a8" stop-opacity="0"/><stop offset="1" stop-color="#ffe9a8"/>
+            </linearGradient>
+            <linearGradient id="dgR" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 17 H138" stroke="url(#dgL)" stroke-width="1.4" fill="none"/>
+          <path d="M222 17 H350" stroke="url(#dgR)" stroke-width="1.4" fill="none"/>
+          <g stroke="#ffe9a8" stroke-width="1.4" fill="none" stroke-linecap="round">
+            <path d="M142 17 C152 17 156 9 168 9 C161 12.5 161 16 168 17"/>
+            <path d="M218 17 C208 17 204 9 192 9 C199 12.5 199 16 192 17"/>
+          </g>
+          <path d="M180 5 L185 17 L180 29 L175 17 Z" fill="#ffe9a8"/>
+          <circle cx="148" cy="23" r="1.8" fill="#ffe9a8"/>
+          <circle cx="212" cy="23" r="1.8" fill="#ffe9a8"/>
+          <circle cx="158" cy="11" r="1.4" fill="#ffe9a8"/>
+          <circle cx="202" cy="11" r="1.4" fill="#ffe9a8"/>
+        </svg>
+      </div>
       <h1 class="hero-title char-anim">芯火相传 青春远航</h1>
-      <p class="hero-sub reveal" style="--d:.2s">电子与信息工程学院2027届毕业生欢送会</p>
+      <p class="hero-sub reveal" style="--d:.28s">电子与信息工程学院2027届毕业生欢送会</p>
+      <div class="hero-sparks" aria-hidden="true">
+        <span style="left:7%;top:46%;animation-delay:0s">✦</span>
+        <span style="left:93%;top:38%;font-size:12px;animation-delay:.7s">✦</span>
+        <span style="left:15%;top:20%;font-size:10px;animation-delay:1.3s">✦</span>
+        <span style="left:85%;top:66%;font-size:10px;animation-delay:1.9s">✦</span>
+        <span style="left:24%;top:72%;font-size:9px;animation-delay:1s">✦</span>
+        <span style="left:76%;top:16%;font-size:9px;animation-delay:1.6s">✦</span>
+      </div>
     </header>
 
     <section class="invite">
-      <h2 class="invite-title reveal" style="--d:.26s">邀 请 函</h2>
-      <div class="invite-divider reveal" style="--d:.3s"><i></i>✦<i></i></div>
-      <p class="to reveal" style="--d:.36s">尊敬的老师：</p>
+      <h2 class="invite-title reveal" style="--d:.3s">邀 请 函</h2>
+      <div class="invite-divider reveal" style="--d:.34s"><i></i>✦<i></i></div>
+      <p class="to reveal" style="--d:.38s">尊敬的老师：</p>
       <div class="poem reveal" style="--d:.44s">
         <p>三尺讲台育桃李，一片丹心铸芯火。</p>
         <p>值此青春远航之际，诚邀您莅临欢送会，</p>
@@ -488,12 +563,12 @@ body::before{
       </div>
     </section>
 
-    <section class="when-where reveal" style="--d:.58s">
+    <section class="when-where reveal" style="--d:.52s">
       <p class="ww-line"><span class="ww-k">时间</span>2026年12月16日（周三）19:00</p>
       <p class="ww-line"><span class="ww-k">地点</span>杏坛<a class="map-link" href="https://map.baidu.com/search/广安职业技术学院%20杏坛" target="_blank" rel="noopener">查看地图 ›</a></p>
     </section>
 
-    <section class="countdown reveal" id="countdown" style="--d:.68s">
+    <section class="countdown reveal" id="countdown" style="--d:.6s">
       <div class="cd-title" id="cdTitle">距晚会开始还有</div>
       <div class="cd-row">
         <div class="cd-cell"><span id="cdD">--</span><em>天</em></div>
@@ -506,15 +581,15 @@ body::before{
       </div>
     </section>
 
-    <div class="actions reveal" style="--d:.78s">
+    <div class="actions reveal" style="--d:.68s">
       <button class="btn btn-gold" id="btnJoin">🎉 欣然赴约</button>
       <button class="btn btn-ghost" id="btnBless">🕊️ 遥送祝福</button>
     </div>
-    <p class="actions-hint reveal" style="--d:.86s">点击按钮有惊喜互动 ✨ 右上角可开关背景音乐</p>
+    <p class="actions-hint reveal" style="--d:.73s">点击按钮有惊喜互动 ✨ 右上角可开关背景音乐</p>
 
-    <p class="tip reveal" style="--d:.93s">温馨提示：晚会将于 19:00 准时开始，敬请提前 10 分钟入场，我们不见不散。</p>
+    <p class="tip reveal" style="--d:.78s">温馨提示：晚会将于 19:00 准时开始，敬请提前 10 分钟入场，我们不见不散。</p>
 
-    <footer class="footer reveal" style="--d:1.02s">
+    <footer class="footer reveal" style="--d:.86s">
       <p class="footer-org">电子与信息工程学院 敬邀</p>
       <p class="music-credit">♪ 背景音乐：Into The Sun</p>
       <button class="copy-btn" id="btnCopy">📋 复制晚会信息，转发给好友</button>
