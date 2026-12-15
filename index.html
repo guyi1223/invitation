@@ -1172,6 +1172,20 @@ if(carEl){
   carStart();
 }
 
+/* ============ 相册图片预加载（保证轮播秒开） ============ */
+(function(){
+  var webpOK = false;
+  try{ webpOK = (document.createElement('canvas').toDataURL('image/webp').indexOf('image/webp') === 0); }catch(e){}
+  for(var pi=1; pi<=8; pi++){
+    var im = new Image();
+    im.decoding = 'async';
+    im.src = 'photos/p' + pi + (webpOK ? '.webp' : '.jpg');
+    if(im.decode){ im.decode().catch(function(){}); }
+    var tp = new Image();
+    tp.src = 'photos/t' + pi + '.jpg';
+  }
+})();
+
 /* ============ 标题单行自适应 ============ */
 function fitTitle(){
   var t = document.querySelector('.hero-title');
