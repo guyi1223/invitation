@@ -319,6 +319,51 @@ body::before{
 }
 .music-credit{font-size:11px; color:#a9c6f5; letter-spacing:.06em; margin:0}
 
+/* ============ 青春相册轮播 ============ */
+.gallery{margin:26px 0 4px}
+.gallery-title{
+  font-family:var(--font-title); font-size:clamp(24px,5.4vw,30px); letter-spacing:.3em; text-indent:.3em;
+  text-align:center; margin:0 0 4px; color:#ffe9a8;
+  text-shadow:0 2px 0 rgba(140,92,10,.35), 0 0 14px rgba(255,220,130,.45);
+}
+.gallery-sub{text-align:center; font-size:12.5px; letter-spacing:.16em; color:#cfe0ff; margin:0 0 14px}
+.carousel{
+  position:relative; border-radius:18px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.34); background:rgba(8,30,90,.5);
+  box-shadow:0 18px 50px rgba(2,12,50,.45), inset 0 0 40px rgba(130,195,255,.12);
+  outline:none;
+}
+.car-stage{position:relative; height:0; padding-bottom:75%; overflow:hidden}
+.car-track{position:absolute; inset:0; display:flex; transition:transform .6s cubic-bezier(.22,.7,.3,1); will-change:transform}
+.slide{position:relative; flex:0 0 100%; height:100%; margin:0; overflow:hidden}
+.slide .ph{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(22px) saturate(1.15) brightness(.72); transform:scale(1.18)}
+.slide .fg{position:relative; width:100%; height:100%; object-fit:contain; display:block}
+.car-btn{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+  width:42px; height:42px; border-radius:50%; cursor:pointer;
+  border:1px solid rgba(255,255,255,.55); background:rgba(6,28,96,.5); color:#fff;
+  font-size:24px; line-height:1; display:flex; align-items:center; justify-content:center;
+  backdrop-filter:blur(4px); transition:background .2s, transform .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.car-btn:hover{background:rgba(255,255,255,.25); transform:translateY(-50%) scale(1.06)}
+.car-btn.prev{left:10px}
+.car-btn.next{right:10px}
+.car-count{
+  position:absolute; top:12px; right:14px; z-index:5;
+  font-size:12px; letter-spacing:.08em; color:#fff;
+  background:rgba(6,28,96,.5); border:1px solid rgba(255,255,255,.35);
+  padding:3px 10px; border-radius:999px; backdrop-filter:blur(4px);
+}
+.car-count b{color:#ffe9a8}
+.car-dots{position:absolute; left:0; right:0; bottom:12px; z-index:5; display:flex; justify-content:center; gap:7px}
+.car-dots button{
+  width:8px; height:8px; padding:0; border:none; border-radius:50%; cursor:pointer;
+  background:rgba(255,255,255,.45); transition:width .25s, background .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.car-dots button.on{width:22px; border-radius:4px; background:#ffe9a8}
+
 /* 逐段浮现 */
 .main .reveal{
   animation:rvUp .6s cubic-bezier(.2,.7,.3,1) both;
@@ -375,11 +420,14 @@ body::before{
   .actions{flex-direction:column; align-items:center}
   .btn{width:min(260px,86vw)}
   .when-where .ww-line{line-height:1.9}
+  .car-btn{width:36px; height:36px; font-size:20px}
+  .car-count{top:8px; right:10px; font-size:11px}
 }
 @media (prefers-reduced-motion: reduce){
   .main .reveal{animation:none}
   .card{animation:none}
   .intro-hint, .env-svg-wrap, .pedestal, .env-seal-glow, .env-spark, .card::after, .music-btn.playing i, .waves .w1, .waves .w2, .waves .w3, .waves .w4, .waves .rb, .waves .sp, .hero::after, .hero-sparks span{animation:none}
+  .car-track{transition:none}
 }
 </style>
 </head>
@@ -558,7 +606,30 @@ body::before{
       </div>
     </section>
 
-    <section class="when-where reveal" style="--d:.52s">
+    <section class="gallery reveal" style="--d:.5s">
+      <h3 class="gallery-title">青春瞬间</h3>
+      <p class="gallery-sub">那些一起走过的日子 · 那些闪闪发光的我们</p>
+      <div class="carousel" id="carousel" tabindex="0" aria-label="青春瞬间照片轮播">
+        <div class="car-stage">
+          <div class="car-track" id="carTrack">
+            <figure class="slide"><img class="ph" src="photos/p1.jpg" alt="" loading="lazy"><img class="fg" src="photos/p1.jpg" alt="青春瞬间 1" loading="lazy"></figure>
+            <figure class="slide"><img class="ph" src="photos/p2.jpg" alt="" loading="lazy"><img class="fg" src="photos/p2.jpg" alt="青春瞬间 2" loading="lazy"></figure>
+            <figure class="slide"><img class="ph" src="photos/p3.jpg" alt="" loading="lazy"><img class="fg" src="photos/p3.jpg" alt="青春瞬间 3" loading="lazy"></figure>
+            <figure class="slide"><img class="ph" src="photos/p4.jpg" alt="" loading="lazy"><img class="fg" src="photos/p4.jpg" alt="青春瞬间 4" loading="lazy"></figure>
+            <figure class="slide"><img class="ph" src="photos/p5.jpg" alt="" loading="lazy"><img class="fg" src="photos/p5.jpg" alt="青春瞬间 5" loading="lazy"></figure>
+            <figure class="slide"><img class="ph" src="photos/p6.jpg" alt="" loading="lazy"><img class="fg" src="photos/p6.jpg" alt="青春瞬间 6" loading="lazy"></figure>
+            <figure class="slide"><img class="ph" src="photos/p7.jpg" alt="" loading="lazy"><img class="fg" src="photos/p7.jpg" alt="青春瞬间 7" loading="lazy"></figure>
+            <figure class="slide"><img class="ph" src="photos/p8.jpg" alt="" loading="lazy"><img class="fg" src="photos/p8.jpg" alt="青春瞬间 8" loading="lazy"></figure>
+          </div>
+        </div>
+        <button class="car-btn prev" id="carPrev" type="button" aria-label="上一张">‹</button>
+        <button class="car-btn next" id="carNext" type="button" aria-label="下一张">›</button>
+        <span class="car-count"><b id="carIdx">1</b> / 8</span>
+        <div class="car-dots" id="carDots"></div>
+      </div>
+    </section>
+
+    <section class="when-where reveal" style="--d:.58s">
       <p class="ww-line"><span class="ww-k">时间</span>2026年12月16日（周三）19:00</p>
       <p class="ww-line"><span class="ww-k">地点</span>杏坛<a class="map-link" href="https://map.baidu.com/search/广安职业技术学院%20杏坛" target="_blank" rel="noopener">查看地图 ›</a></p>
     </section>
@@ -981,6 +1052,66 @@ $('#btnBless').addEventListener('click', function(){
   spawnLanterns(4);
   toast('祝福已放飞 ✨ 愿前程似锦，未来可期！');
 });
+/* ============ 青春相册轮播 ============ */
+var carEl = document.getElementById('carousel');
+if(carEl){
+  var carTrack = document.getElementById('carTrack');
+  var carDots = document.getElementById('carDots');
+  var carIdxEl = document.getElementById('carIdx');
+  var carPrevB = document.getElementById('carPrev');
+  var carNextB = document.getElementById('carNext');
+  var carSlides = carTrack.querySelectorAll('.slide');
+  var carN = carSlides.length;
+  var carPos = 0;
+  var carTimer = null;
+  for(var cd=0; cd<carN; cd++){
+    (function(k){
+      var db = document.createElement('button');
+      db.type = 'button';
+      db.setAttribute('aria-label', '第'+(k+1)+'张');
+      db.addEventListener('click', function(){ carGo(k); carRestart(); });
+      carDots.appendChild(db);
+    })(cd);
+  }
+  var carDotBtns = carDots.querySelectorAll('button');
+  function carRender(){
+    carTrack.style.transform = 'translateX(-' + (carPos*100) + '%)';
+    for(var d2=0; d2<carDotBtns.length; d2++) carDotBtns[d2].classList.toggle('on', d2 === carPos);
+    if(carIdxEl) carIdxEl.textContent = String(carPos+1);
+  }
+  function carGo(n){ carPos = (n + carN) % carN; carRender(); }
+  function carStart(){
+    if(carTimer) clearInterval(carTimer);
+    if(!RM) carTimer = setInterval(function(){ carGo(carPos + 1); }, 4200);
+  }
+  function carStop(){ if(carTimer){ clearInterval(carTimer); carTimer = null; } }
+  function carRestart(){ carStop(); carStart(); }
+  carPrevB.addEventListener('click', function(){ carGo(carPos - 1); carRestart(); });
+  carNextB.addEventListener('click', function(){ carGo(carPos + 1); carRestart(); });
+  carEl.addEventListener('mouseenter', carStop);
+  carEl.addEventListener('mouseleave', carStart);
+  carEl.addEventListener('touchstart', carStop, {passive:true});
+  carEl.addEventListener('touchend', function(){ carRestart(); }, {passive:true});
+  var carSx = 0, carSy = 0, carDown = false;
+  carEl.addEventListener('pointerdown', function(e){ carSx = e.clientX; carSy = e.clientY; carDown = true; });
+  carEl.addEventListener('pointerup', function(e){
+    if(!carDown) return;
+    carDown = false;
+    var dx = e.clientX - carSx, dy = e.clientY - carSy;
+    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+      if(dx < 0) carGo(carPos + 1); else carGo(carPos - 1);
+      carRestart();
+    }
+  });
+  carEl.addEventListener('pointercancel', function(){ carDown = false; });
+  carEl.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft'){ carGo(carPos - 1); carRestart(); }
+    else if(e.key === 'ArrowRight'){ carGo(carPos + 1); carRestart(); }
+  });
+  carRender();
+  carStart();
+}
+
 /* ============ 标题单行自适应 ============ */
 function fitTitle(){
   var t = document.querySelector('.hero-title');
