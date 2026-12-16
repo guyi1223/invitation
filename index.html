@@ -617,29 +617,29 @@ body::before{
       <div class="carousel" id="carousel" tabindex="0" aria-label="青春瞬间照片轮播">
         <div class="car-stage">
           <div class="car-track" id="carTrack">
-            <figure class="slide" style="--bg:url(photos/t1.jpg)">
+            <figure class="slide" style="--bg:url(photos/t1.jpg?v=2)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p1.webp" type="image/webp"><img class="fg" src="photos/p1.jpg" alt="2024级信息安全技术应用一班" decoding="async"></picture>
+              <picture><source srcset="photos/p1.webp?v=2" type="image/webp"><img class="fg" src="photos/p1.jpg?v=2" alt="2024级信息安全技术应用一班" decoding="async"></picture>
             </figure>
-            <figure class="slide" style="--bg:url(photos/t2.jpg)">
+            <figure class="slide" style="--bg:url(photos/t2.jpg?v=2)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p2.webp" type="image/webp"><img class="fg" src="photos/p2.jpg" alt="2024级软件技术一班" decoding="async"></picture>
+              <picture><source srcset="photos/p2.webp?v=2" type="image/webp"><img class="fg" src="photos/p2.jpg?v=2" alt="2024级软件技术一班" decoding="async"></picture>
             </figure>
-            <figure class="slide" style="--bg:url(photos/t3.jpg)">
+            <figure class="slide" style="--bg:url(photos/t3.jpg?v=2)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p3.webp" type="image/webp"><img class="fg" src="photos/p3.jpg" alt="2022级五年制计算机应用技术一班" decoding="async"></picture>
+              <picture><source srcset="photos/p3.webp?v=2" type="image/webp"><img class="fg" src="photos/p3.jpg?v=2" alt="2022级五年制计算机应用技术一班" decoding="async"></picture>
             </figure>
-            <figure class="slide" style="--bg:url(photos/t4.jpg)">
+            <figure class="slide" style="--bg:url(photos/t4.jpg?v=2)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p4.webp" type="image/webp"><img class="fg" src="photos/p4.jpg" alt="2024级物联网应用技术一、二班" decoding="async"></picture>
+              <picture><source srcset="photos/p4.webp?v=2" type="image/webp"><img class="fg" src="photos/p4.jpg?v=2" alt="2024级物联网应用技术一、二班" decoding="async"></picture>
             </figure>
-            <figure class="slide" style="--bg:url(photos/t5.jpg)">
+            <figure class="slide" style="--bg:url(photos/t5.jpg?v=2)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p5.webp" type="image/webp"><img class="fg" src="photos/p5.jpg" alt="2024级软件技术二班" decoding="async"></picture>
+              <picture><source srcset="photos/p5.webp?v=2" type="image/webp"><img class="fg" src="photos/p5.jpg?v=2" alt="2024级软件技术二班" decoding="async"></picture>
             </figure>
-            <figure class="slide" style="--bg:url(photos/t6.jpg)">
+            <figure class="slide" style="--bg:url(photos/t6.jpg?v=2)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p6.webp" type="image/webp"><img class="fg" src="photos/p6.jpg" alt="2022级五年制计算机应用技术二班" decoding="async"></picture>
+              <picture><source srcset="photos/p6.webp?v=2" type="image/webp"><img class="fg" src="photos/p6.jpg?v=2" alt="2022级五年制计算机应用技术二班" decoding="async"></picture>
             </figure>
           </div>
         </div>
@@ -1171,10 +1171,10 @@ if(carEl){
   for(var pi=1; pi<=6; pi++){
     var im = new Image();
     im.decoding = 'async';
-    im.src = 'photos/p' + pi + (webpOK ? '.webp' : '.jpg');
+    im.src = 'photos/p' + pi + (webpOK ? '.webp' : '.jpg') + '?v=2';
     if(im.decode){ im.decode().catch(function(){}); }
     var tp = new Image();
-    tp.src = 'photos/t' + pi + '.jpg';
+    tp.src = 'photos/t' + pi + '.jpg?v=2';
   }
 })();
 
