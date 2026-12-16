@@ -619,41 +619,33 @@ body::before{
           <div class="car-track" id="carTrack">
             <figure class="slide" style="--bg:url(photos/t1.jpg)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p1.webp" type="image/webp"><img class="fg" src="photos/p1.jpg" alt="青春瞬间 1" decoding="async"></picture>
+              <picture><source srcset="photos/p1.webp" type="image/webp"><img class="fg" src="photos/p1.jpg" alt="2024级信息安全技术应用一班" decoding="async"></picture>
             </figure>
             <figure class="slide" style="--bg:url(photos/t2.jpg)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p2.webp" type="image/webp"><img class="fg" src="photos/p2.jpg" alt="青春瞬间 2" decoding="async"></picture>
+              <picture><source srcset="photos/p2.webp" type="image/webp"><img class="fg" src="photos/p2.jpg" alt="2024级软件技术一班" decoding="async"></picture>
             </figure>
             <figure class="slide" style="--bg:url(photos/t3.jpg)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p3.webp" type="image/webp"><img class="fg" src="photos/p3.jpg" alt="青春瞬间 3" decoding="async"></picture>
+              <picture><source srcset="photos/p3.webp" type="image/webp"><img class="fg" src="photos/p3.jpg" alt="2022级五年制计算机应用技术一班" decoding="async"></picture>
             </figure>
             <figure class="slide" style="--bg:url(photos/t4.jpg)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p4.webp" type="image/webp"><img class="fg" src="photos/p4.jpg" alt="青春瞬间 4" decoding="async"></picture>
+              <picture><source srcset="photos/p4.webp" type="image/webp"><img class="fg" src="photos/p4.jpg" alt="2024级物联网应用技术一、二班" decoding="async"></picture>
             </figure>
             <figure class="slide" style="--bg:url(photos/t5.jpg)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p5.webp" type="image/webp"><img class="fg" src="photos/p5.jpg" alt="青春瞬间 5" decoding="async"></picture>
+              <picture><source srcset="photos/p5.webp" type="image/webp"><img class="fg" src="photos/p5.jpg" alt="2024级软件技术二班" decoding="async"></picture>
             </figure>
             <figure class="slide" style="--bg:url(photos/t6.jpg)">
               <div class="bg"></div>
-              <picture><source srcset="photos/p6.webp" type="image/webp"><img class="fg" src="photos/p6.jpg" alt="青春瞬间 6" decoding="async"></picture>
-            </figure>
-            <figure class="slide" style="--bg:url(photos/t7.jpg)">
-              <div class="bg"></div>
-              <picture><source srcset="photos/p7.webp" type="image/webp"><img class="fg" src="photos/p7.jpg" alt="青春瞬间 7" decoding="async"></picture>
-            </figure>
-            <figure class="slide" style="--bg:url(photos/t8.jpg)">
-              <div class="bg"></div>
-              <picture><source srcset="photos/p8.webp" type="image/webp"><img class="fg" src="photos/p8.jpg" alt="青春瞬间 8" decoding="async"></picture>
+              <picture><source srcset="photos/p6.webp" type="image/webp"><img class="fg" src="photos/p6.jpg" alt="2022级五年制计算机应用技术二班" decoding="async"></picture>
             </figure>
           </div>
         </div>
         <button class="car-btn prev" id="carPrev" type="button" aria-label="上一张">‹</button>
         <button class="car-btn next" id="carNext" type="button" aria-label="下一张">›</button>
-        <span class="car-count"><b id="carIdx">1</b> / 8</span>
+        <span class="car-count"><b id="carIdx">1</b> / 6</span>
         <div class="car-dots" id="carDots"></div>
       </div>
     </section>
@@ -1176,7 +1168,7 @@ if(carEl){
 (function(){
   var webpOK = false;
   try{ webpOK = (document.createElement('canvas').toDataURL('image/webp').indexOf('image/webp') === 0); }catch(e){}
-  for(var pi=1; pi<=8; pi++){
+  for(var pi=1; pi<=6; pi++){
     var im = new Image();
     im.decoding = 'async';
     im.src = 'photos/p' + pi + (webpOK ? '.webp' : '.jpg');
