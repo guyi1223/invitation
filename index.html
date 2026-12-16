@@ -368,6 +368,37 @@ body::before{
 .lightbox.open{display:flex}
 .lightbox img{max-width:94vw; max-height:86vh; object-fit:contain; border-radius:10px; border:1px solid rgba(255,233,168,.35); box-shadow:0 20px 80px rgba(0,0,0,.6)}
 .lb-close{position:absolute; top:18px; right:18px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(6,28,96,.55); color:#fff; font-size:24px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center}
+/* ============ 赴约弹窗 ============ */
+.rsvp{position:fixed; inset:0; z-index:95; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(3,12,40,.72); backdrop-filter:blur(6px); cursor:pointer}
+.rsvp.open{display:flex}
+.rsvp-card{
+  position:relative; width:min(420px,100%); max-height:88vh; overflow-y:auto; cursor:default;
+  background:linear-gradient(175deg, rgba(22,66,186,.97), rgba(9,36,120,.98));
+  border:1px solid rgba(255,233,168,.55); border-radius:20px; padding:28px 24px 20px;
+  box-shadow:0 24px 80px rgba(0,0,0,.55), inset 0 0 40px rgba(130,195,255,.12);
+  animation:rvUp .45s cubic-bezier(.2,.7,.3,1) both;
+}
+.rsvp-close{position:absolute; top:10px; right:12px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(255,255,255,.12); color:#fff; font-size:22px; line-height:1; cursor:pointer}
+.rsvp-title{font-family:var(--font-title); font-size:30px; letter-spacing:.2em; text-indent:.2em; text-align:center; margin:4px 0 6px; color:#ffe9a8; text-shadow:0 0 14px rgba(255,220,130,.5)}
+.rsvp-sub{text-align:center; font-size:13px; color:#cfe0ff; margin:0 0 16px; letter-spacing:.05em}
+.rsvp-field{display:block; margin-bottom:12px; font-size:13px; color:#e8f0ff}
+.rsvp-field span{display:block; margin-bottom:6px; letter-spacing:.05em}
+.rsvp-field i{color:#ff9ab3; font-style:normal}
+.rsvp-field em{color:#9fb8e8; font-style:normal; font-size:11px}
+.rsvp-field input, .rsvp-field textarea{
+  width:100%; box-sizing:border-box; border:1px solid rgba(255,255,255,.4); border-radius:10px;
+  background:rgba(5,20,70,.55); color:#fff; font-size:15px; font-family:var(--font-body);
+  padding:10px 12px; outline:none; resize:vertical; transition:border-color .2s, box-shadow .2s;
+}
+.rsvp-field input:focus, .rsvp-field textarea:focus{border-color:#ffe9a8; box-shadow:0 0 0 3px rgba(255,233,168,.18)}
+.rsvp-honey{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+.rsvp-submit{width:100%; margin-top:4px}
+.rsvp-submit[disabled]{opacity:.6; cursor:default; transform:none}
+.rsvp-tip{font-size:11px; color:#9fb8e8; text-align:center; margin:10px 0 0}
+.rsvp-done{text-align:center; padding:6px 0 4px}
+.rsvp-done-ico{font-size:44px; margin-bottom:6px}
+.rsvp-done-title{font-family:var(--font-title); font-size:26px; color:#ffe9a8; margin:0 0 6px; letter-spacing:.12em}
+.rsvp-done-sub{font-size:13.5px; color:#dbe9ff; margin:0 0 16px}
 
 /* 逐段浮现 */
 .main .reveal{
@@ -682,6 +713,34 @@ body::before{
     </footer>
   </div>
 </main>
+
+<!-- 赴约弹窗 -->
+<div class="rsvp" id="rsvp" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" aria-hidden="true">
+  <div class="rsvp-card">
+    <button class="rsvp-close" id="rsvpClose" type="button" aria-label="关闭">×</button>
+    <h3 class="rsvp-title" id="rsvpTitle">欣然赴约</h3>
+    <p class="rsvp-sub">老师，感谢您的出席！请留下姓名与一句祝福</p>
+    <form id="rsvpForm" autocomplete="off">
+      <label class="rsvp-field">
+        <span>姓名 <i>*</i></span>
+        <input type="text" name="姓名" id="rsvpName" maxlength="30" required placeholder="请输入您的姓名">
+      </label>
+      <label class="rsvp-field">
+        <span>祝福语 <em>（选填）</em></span>
+        <textarea name="祝福语" id="rsvpBlessing" rows="3" maxlength="200" placeholder="送上一句祝福吧～"></textarea>
+      </label>
+      <input type="checkbox" name="botcheck" class="rsvp-honey" tabindex="-1" autocomplete="off">
+      <button type="submit" class="btn btn-gold rsvp-submit" id="rsvpSubmit">确认赴约</button>
+      <p class="rsvp-tip">提交后，信息将直接发送给活动承办方</p>
+    </form>
+    <div class="rsvp-done" id="rsvpDone" hidden>
+      <div class="rsvp-done-ico">🎉</div>
+      <p class="rsvp-done-title">已收到您的赴约</p>
+      <p class="rsvp-done-sub">期待与您相聚，共度美好夜晚！</p>
+      <button class="btn btn-ghost" id="rsvpDoneBtn" type="button">好的</button>
+    </div>
+  </div>
+</div>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <img id="lbImg" src="" alt="">
@@ -1062,16 +1121,79 @@ function toast(msg){
   clearTimeout(toast._t);
   toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600);
 }
-$('#btnJoin').addEventListener('click', function(){
-  var r = this.getBoundingClientRect();
+/* ============ 赴约表单 ============ */
+var RSVP_ENDPOINT = 'https://api.web3forms.com/submit';
+var RSVP_ACCESS_KEY = 'b0795910-db62-408e-b348-b73754aa8401';
+var rsvpEl = document.getElementById('rsvp');
+var rsvpFormEl = document.getElementById('rsvpForm');
+var rsvpDoneEl = document.getElementById('rsvpDone');
+var rsvpSubmitBtn = document.getElementById('rsvpSubmit');
+var rsvpNameEl = document.getElementById('rsvpName');
+function openRsvp(){
+  if(!rsvpEl) return;
+  rsvpEl.classList.add('open');
+  rsvpEl.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  if(rsvpFormEl) rsvpFormEl.hidden = false;
+  if(rsvpDoneEl) rsvpDoneEl.hidden = true;
+  if(rsvpSubmitBtn){ rsvpSubmitBtn.disabled = false; rsvpSubmitBtn.textContent = '确认赴约'; }
+  setTimeout(function(){ if(rsvpNameEl) rsvpNameEl.focus(); }, 80);
+}
+function closeRsvp(){
+  if(!rsvpEl) return;
+  rsvpEl.classList.remove('open');
+  rsvpEl.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+function rsvpCelebrate(){
+  var joinBtn = $('#btnJoin');
+  if(!joinBtn) return;
+  var r = joinBtn.getBoundingClientRect();
   burst(r.left+r.width/2, r.top+r.height/2, 60, 1.1);
   for(var i=0;i<5;i++){
-    setTimeout(function(){
-      burst(rand(W*.2,W*.8), rand(H*.2,H*.7), 55, 1);
-    }, i*160);
+    setTimeout(function(){ burst(rand(W*.2,W*.8), rand(H*.2,H*.7), 55, 1); }, i*160);
   }
   toast('已收到您的赴约 ❤ 期待您的到来！');
-});
+}
+$('#btnJoin').addEventListener('click', openRsvp);
+if(rsvpEl){
+  document.getElementById('rsvpClose').addEventListener('click', closeRsvp);
+  document.getElementById('rsvpDoneBtn').addEventListener('click', closeRsvp);
+  rsvpEl.addEventListener('click', function(e){ if(e.target === rsvpEl) closeRsvp(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && rsvpEl.classList.contains('open')) closeRsvp(); });
+  rsvpFormEl.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = (rsvpNameEl.value || '').trim();
+    if(!name){ rsvpNameEl.focus(); toast('请填写您的姓名'); return; }
+    var data = {};
+    var fd = new FormData(rsvpFormEl);
+    fd.forEach(function(v, k){ data[k] = v; });
+    data.access_key = RSVP_ACCESS_KEY;
+    data.subject = '大三欢送会 · 赴约信息';
+    data.from_name = '大三欢送会邀请函';
+    rsvpSubmitBtn.disabled = true;
+    rsvpSubmitBtn.textContent = '提交中…';
+    fetch(RSVP_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){ return r.json(); }).then(function(res){
+      if(res && res.success){
+        rsvpFormEl.hidden = true;
+        rsvpDoneEl.hidden = false;
+        rsvpCelebrate();
+      } else {
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.textContent = '确认赴约';
+        toast((res && res.message) ? ('提交失败：' + res.message) : '提交失败，请稍后再试');
+      }
+    }).catch(function(){
+      rsvpSubmitBtn.disabled = false;
+      rsvpSubmitBtn.textContent = '确认赴约';
+      toast('网络异常，请稍后再试');
+    });
+  });
+}
 $('#btnBless').addEventListener('click', function(){
   var r = this.getBoundingClientRect();
   burst(r.left+r.width/2, r.top+r.height/2, 26, .7);
